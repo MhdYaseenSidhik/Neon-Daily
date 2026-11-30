@@ -7,10 +7,8 @@ import { useFilters, useParam } from '../lib/router';
 import { Chart, axisStyle, baseOption, useChartColors } from '../components/Chart';
 import { DailyChart } from '../components/DailyChart';
 import { Card, Chips, EmptyState, ErrorState, LoadingBlock, Notice, PageHeader, SelectField } from '../components/ui';
-import { useCore } from '../data/CoreContext';
 
 export default function Consumption() {
-  const { dims } = useCore();
   const [f, , clear] = useFilters();
   const [uom, setUom] = useParam('unit', 'EA');
   const [material, setMaterial] = useParam('material', '');
@@ -75,7 +73,7 @@ export default function Consumption() {
           <Chips label="Moving average" value={ma} onChange={setMa} options={[{ value: 'both', label: '7 and 30 days' }, { value: '7', label: '7 days' }, { value: '30', label: '30 days' }, { value: 'none', label: 'Off' }]} />
         </div>
       </div>
-      <Notice tone="info">The group, type and plant filters in the filter bar apply here. The data holds no historical shutdown periods, so no past days are shaded; planned shutdown days of 2026 are shaded on the Demand forecast screen. {dims.plants.length === 1 ? '' : ''}</Notice>
+      <Notice tone="info">The group, type and plant filters in the filter bar apply here. The data holds no historical shutdown periods, so no past days are shaded; planned shutdown days of 2026 are shaded on the Demand forecast screen.</Notice>
       {daily.length === 0 ? (
         <Card><EmptyState title="No consumption for this selection" hint="Daily consumption appears here when the unit, group and material have rows." action={<button type="button" className="btn mt-2" onClick={clear}>Clear filters</button>} /></Card>
       ) : (
