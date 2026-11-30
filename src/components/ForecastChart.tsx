@@ -41,11 +41,11 @@ export function ForecastChart({ f, consumption, days, uom, materialId, filters }
         periods={periods}
         series={[
           { name: 'Actual (last 90 days)', data: model.actual.map((p) => [p.date, p.value]), color: c.actual, width: 1.4 },
-          { name: 'Forecast (mean)', data: model.forecast, color: c.series[0], width: 1.6 },
+          { name: 'Forecast (mean)', data: model.forecast, color: c.series[0], width: 1.6, dashed: true },
         ]}
         band={model.band ? { name: 'Forecast band 0.1–0.9', lower: model.lower, upper: model.upper } : undefined}
       />
-      <ShutdownLegend show={periods.length > 0} />
+      <ShutdownLegend show={periods.length > 0} periods={periods} />
       <p className="mt-2 text-xs text-muted">
         {nShutdown > 0 ? `${nShutdown} planned shutdown days fall inside this horizon (${periods.map((p) => `${p.id}: ${formatDate(p.from)} to ${formatDate(p.to)}`).join('; ')}). ` : 'No planned shutdown day falls inside this horizon. '}
         The model was not given the planned shutdown dates, so the forecast does not show their effect.

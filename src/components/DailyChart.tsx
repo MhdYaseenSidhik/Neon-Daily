@@ -129,12 +129,13 @@ export function DailyChart({
   return <Chart option={option} height={height} label={label} />;
 }
 
-export function ShutdownLegend({ show }: { show: boolean }) {
+export function ShutdownLegend({ show, periods = [] }: { show: boolean; periods?: Period[] }) {
   if (!show) return null;
+  const dates = periods.map((p) => `${p.id} ${formatDate(p.from)} to ${formatDate(p.to)}`).join('; ');
   return (
-    <p className="mt-2 flex items-center gap-2 text-xs text-muted">
-      <span className="inline-block h-3 w-5 rounded-sm border border-line" style={{ background: 'var(--shutdown)' }} aria-hidden="true" />
-      Shaded: planned shutdown days
+    <p className="mt-2 flex items-start gap-2 text-xs text-muted">
+      <span className="mt-0.5 inline-block h-3 w-5 shrink-0 rounded-sm border border-line" style={{ background: 'var(--shutdown)' }} aria-hidden="true" />
+      <span>Shaded: planned shutdown days{dates ? ` (${dates})` : ''}</span>
     </p>
   );
 }

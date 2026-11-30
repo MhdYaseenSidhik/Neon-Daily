@@ -18,8 +18,14 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
-  .num {
+  .num,
+  table,
+  td,
+  th {
     font-variant-numeric: tabular-nums;
+  }
+  main p {
+    max-width: 72ch;
   }
   button,
   select,

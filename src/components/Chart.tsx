@@ -6,6 +6,8 @@ import { DataZoomComponent, GridComponent, LegendComponent, MarkAreaComponent, M
 import { CanvasRenderer } from 'echarts/renderers';
 import type { EChartsOption } from 'echarts';
 import { token, type Theme } from '../lib/theme';
+import { chartText } from './chartText';
+import { ChartTable } from './ChartTable';
 
 echarts.use([LineChart, BarChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkAreaComponent, MarkLineComponent, CanvasRenderer]);
 
@@ -75,10 +77,21 @@ export function axisStyle(c: ChartColors) {
   };
 }
 
-export function Chart({ option, height = 320, label }: { option: EChartsOption; height?: number; label: string }) {
+export function Chart({ option, height = 320, label, decorative = false }: { option: EChartsOption; height?: number; label: string; decorative?: boolean }) {
+  const text = useMemo(() => chartText(option, label), [option, label]);
+  if (decorative) {
+    return (
+      <div aria-hidden="true" style={{ height }} className="w-full">
+        <ReactEChartsCore echarts={echarts} option={option} notMerge lazyUpdate style={{ height: '100%', width: '100%' }} />
+      </div>
+    );
+  }
   return (
-    <div role="img" aria-label={label} style={{ height }} className="w-full">
-      <ReactEChartsCore echarts={echarts} option={option} notMerge lazyUpdate style={{ height: '100%', width: '100%' }} />
+    <div>
+      <div role="img" aria-label={text.summary} style={{ height }} className="w-full">
+        <ReactEChartsCore echarts={echarts} option={option} notMerge lazyUpdate style={{ height: '100%', width: '100%' }} />
+      </div>
+      <ChartTable text={text} />
     </div>
   );
 }

@@ -81,7 +81,7 @@ export function MaterialCharts({ materialId, uom }: { materialId: string; uom: s
                   label={`Forecast of ${materialId}`}
                   brush={false}
                 />
-                <ShutdownLegend show />
+                <ShutdownLegend show periods={shutdownPeriods(f.plannedShutdownDays)} />
               </>
             );
           })()}

@@ -35,7 +35,7 @@ export function Sparkline({ points, color, height = 36 }: { points: SeriesPoint[
     yAxis: { type: 'value' as const, show: false, scale: true },
     series: [{ type: 'line' as const, data: points.map((p) => p.value), showSymbol: false, lineStyle: { width: 1.5, color: color ?? c.accent }, silent: true }],
   };
-  return <Chart option={option} height={height} label="Trend over the last 12 months" />;
+  return <Chart option={option} height={height} label="Trend over the last 12 months" decorative />;
 }
 
 export function KpiTile({ item, change, trend, scopeLabel, asOf }: { item: KpiCatalogItem; change: KpiChange; trend: SeriesPoint[]; scopeLabel: string; asOf: string }) {
