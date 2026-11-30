@@ -64,9 +64,14 @@ export function formatDate(d: string): string {
   return `${Number(day)} ${MONTHS[Number(m) - 1]} ${y}`;
 }
 export function titleCase(code: string): string {
+  if (/^ZSP[NR]$/.test(code)) return code; // material type codes stay upper case
   return code
     .toLowerCase()
     .split('_')
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 }
+
+/** Caption for a KPI whose source unit is the bare QTY: the source adds quantities across units. */
+export const MIXED_UNIT_QTY_NOTE =
+  'Source quantity KPI: published as one figure across units (EA, SET, L), so it is not additive. Read per-unit quantities on Inventory health.';

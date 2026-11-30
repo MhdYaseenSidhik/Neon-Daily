@@ -24,3 +24,13 @@ describe('quantities and percentages', () => {
     expect(formatKpi(12_500_000, 'INR')).toBe('₹1.25 Cr');
   });
 });
+
+describe('titleCase and mixed-unit note', () => {
+  it('keeps ZSPR / ZSPN upper case and title-cases other codes', async () => {
+    const { titleCase, MIXED_UNIT_QTY_NOTE } = await import('./format');
+    expect(titleCase('ZSPR')).toBe('ZSPR');
+    expect(titleCase('ZSPN')).toBe('ZSPN');
+    expect(titleCase('CRITICAL_SHORTAGE')).toBe('Critical Shortage');
+    expect(MIXED_UNIT_QTY_NOTE).toMatch(/not additive/);
+  });
+});

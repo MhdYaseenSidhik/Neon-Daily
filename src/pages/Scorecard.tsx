@@ -3,7 +3,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { useCore } from '../data/CoreContext';
 import { kpiChange, kpiMonthInRange, kpiMonths, kpiNotFilteredNote, kpiPlantId, kpiSeries, type KpiChange } from '../data/kpiSelectors';
 import type { KpiCatalogItem } from '../data/types';
-import { formatKpi, formatMonth, kpiFullValue } from '../data/format';
+import { MIXED_UNIT_QTY_NOTE, formatKpi, formatMonth, kpiFullValue } from '../data/format';
 import { useFilters, useParam } from '../lib/router';
 import { Delta, Sparkline } from '../components/Kpi';
 import { DataTable } from '../components/DataTable';
@@ -44,7 +44,7 @@ export default function Scorecard() {
           <p className="text-xs text-muted">{row.original.item.definition}</p>
         </div>
       ) },
-      { id: 'uom', header: 'Unit', accessorFn: (r) => r.item.uom, cell: ({ getValue }) => <Badge>{getValue() as string}</Badge> },
+      { id: 'uom', header: 'Unit', accessorFn: (r) => r.item.uom, cell: ({ getValue }) => <Badge>{getValue() === 'QTY' ? 'QTY (mixed units)' : (getValue() as string)}</Badge> },
       { id: 'value', header: 'Latest', meta: { numeric: true }, accessorFn: (r) => r.change.value ?? -Infinity, cell: ({ row }) => <span title={kpiFullValue(row.original.change.value, row.original.item.uom)}>{formatKpi(row.original.change.value, row.original.item.uom)}</span> },
       { id: 'prior', header: 'Prior month', meta: { numeric: true }, accessorFn: (r) => r.change.prior ?? -Infinity, cell: ({ row }) => formatKpi(row.original.change.prior, row.original.item.uom) },
       { id: 'dm', header: 'vs prior month', enableSorting: false, cell: ({ row }) => <Delta item={row.original.item} delta={row.original.change.deltaPrior} pct={row.original.change.deltaPriorPct} /> },
@@ -86,7 +86,7 @@ export default function Scorecard() {
       </Card>
       {chosen && (
         <div className="mt-4">
-          <Card title={`${chosen.item.label}: monthly trend`} subtitle={`${chosen.item.definition} Unit ${chosen.item.uom}.`}>
+          <Card title={`${chosen.item.label}: monthly trend`} subtitle={`${chosen.item.definition} Unit ${chosen.item.uom}.${chosen.item.uom === 'QTY' ? ' ' + MIXED_UNIT_QTY_NOTE : ''}`}>
             <KpiTrendChart item={chosen.item} rows={kpis.rows} plantIds={[plantOption, 'ALL_PLANTS']} />
           </Card>
         </div>

@@ -1,7 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import type { KpiCatalogItem } from '../data/types';
 import { deltaTone, type KpiChange, type SeriesPoint, type Tone } from '../data/kpiSelectors';
-import { formatDate, formatKpi, formatMonth, formatPct, kpiFullValue } from '../data/format';
+import { MIXED_UNIT_QTY_NOTE, formatDate, formatKpi, formatMonth, formatPct, kpiFullValue } from '../data/format';
 import { Chart, baseOption, useChartColors } from './Chart';
 
 const toneClass: Record<Tone, string> = { good: 'text-success', bad: 'text-danger', neutral: 'text-muted' };
@@ -51,6 +51,7 @@ export function KpiTile({ item, change, trend, scopeLabel, asOf }: { item: KpiCa
       <Delta item={item} delta={change.deltaPrior} pct={change.deltaPriorPct} label="vs prior month" />
       <Sparkline points={trend.slice(-12)} />
       <p className="text-xs text-muted">{item.definition}</p>
+      {item.uom === 'QTY' && <p className="text-xs text-warning">{MIXED_UNIT_QTY_NOTE}</p>}
       <p className="text-xs text-faint">
         {scopeLabel} · {formatMonth(change.month)} · as of {formatDate(asOf)}
       </p>
