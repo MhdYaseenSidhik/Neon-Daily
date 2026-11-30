@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
 
 export function Card({ title, subtitle, actions, children, className = '' }: { title?: ReactNode; subtitle?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
@@ -19,6 +19,9 @@ export function Card({ title, subtitle, actions, children, className = '' }: { t
 }
 
 export function PageHeader({ title, description, children }: { title: string; description?: string; children?: ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} · Plant 1 inventory dashboard`;
+  }, [title]);
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
