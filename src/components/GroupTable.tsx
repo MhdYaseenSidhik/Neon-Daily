@@ -20,7 +20,7 @@ export function GroupTable({ rows, onOpen }: { rows: GroupRow[]; onOpen: (group:
           {rows.map((g) => (
             <tr key={g.group} className="border-t border-line">
               <td className="py-2 pr-3">
-                <button type="button" className="min-h-[2.5rem] font-medium text-accent hover:underline" onClick={() => onOpen(g.group)}>
+                <button type="button" className="min-h-[2.5rem] min-w-[2.5rem] font-medium text-accent hover:underline" onClick={() => onOpen(g.group)}>
                   {titleCase(g.group)}
                 </button>
               </td>

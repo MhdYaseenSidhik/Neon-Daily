@@ -41,7 +41,7 @@ export function DataTable<T>({ data, columns, empty, maxHeight = 520, initialSor
                 return (
                   <th key={h.id} className={`th whitespace-nowrap ${numeric ? 'text-right' : ''}`} aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}>
                     {h.column.getCanSort() ? (
-                      <button type="button" className={`inline-flex min-h-[2.5rem] items-center gap-1 uppercase tracking-wide ${numeric ? 'flex-row-reverse' : ''}`} onClick={h.column.getToggleSortingHandler()}>
+                      <button type="button" className={`inline-flex min-h-[2.5rem] min-w-[2.5rem] items-center gap-1 uppercase tracking-wide ${numeric ? 'flex-row-reverse' : ''}`} onClick={h.column.getToggleSortingHandler()}>
                         {flexRender(h.column.columnDef.header, h.getContext())}
                         {sorted === 'asc' ? <ArrowUp size={14} aria-hidden="true" /> : sorted === 'desc' ? <ArrowDown size={14} aria-hidden="true" /> : <ChevronsUpDown size={14} className="text-faint" aria-hidden="true" />}
                       </button>
