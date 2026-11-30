@@ -26,5 +26,15 @@ The dashboard reads static JSON files from `public/data/`. They are written by t
 - **Value vs quantity:** `plan_vs_actual.json` is value-based (INR). Quantity is the primary measure everywhere else.
 - **consumption_daily.json size:** about 11.5 MB (under the 15 MB limit), so rows are per material and day (materialId set), not collapsed to plant and day.
 - **dims.json `materialTypes[].name`:** descriptive names for ZSPR and ZSPN are authored here (the source holds only the codes).
-- **forecast.json:** `available: false`, reason "No forecast has been run yet." This file is replaced by the FORECAST ticket. `forecast_holdout.json` is not present yet.
+- **forecast.json / forecast_holdout.json:** written by the FORECAST ticket; see "Forecast files (this refresh)" below.
 - **Disclaimer:** carried in `manifest.disclaimer` from `inventory_kpi_monthly`: simulated POC figures, not actual Vedanta or Hindustan Zinc performance.
+
+## Forecast files (this refresh)
+
+Experiment `6b0d86fcd6038f53f4217ed9` (Context Flow AutoML, time_series, daily, predictionLength 365, preset fast, primaryMetric RMSE, engine onprem), trained on the HZL_DEMO_01 daily training set (50 series x 1,461 days = 73,050 rows, 2022-01-01 to 2025-12-31). Covariates: `material_type`, `shutdown_day`, `planned_maintenance_qty`, `season_index`.
+
+- **Shutdown dates not given to the model.** Context Flow uses covariates only as history and does not pass their future values when it forecasts, so the model was not given the 2026 shutdown dates. It can only learn the recurring shutdown pattern from history. `forecast.json.plannedShutdownDays` lists the 2026 shutdown days from `dim_shutdown_event` (SD0049 2026-03-20 to 2026-04-03, SD0050 2026-09-16 to 2026-09-23) so the dashboard can mark them.
+- **forecast_holdout.json is a BACKTEST**, not a forecast: predictions for the last 365 days of history (2025-01-01 to 2025-12-31) that the model did not see. Keys as in the contract. `error.totals` are the WAPE of the per-material totals over the first 90, 180 and 365 held-out days; `error.shutdownDays` compares actual and predicted averages per material-day on held-out planned shutdown days.
+- **forecast.json** covers 2026-01-01 to 2026-12-31 (dayAhead 1 to 365). `rows` has 18,250 daily rows (50 materials x 365 days), `predicted` is the mean forecast, `lower`/`upper` are the 0.1/0.9 quantiles. `totals` has one row per material and horizon (days 90, 180, 365) = sum of `predicted` over dayAhead 1..days. Values are not clipped.
+- **Unit of measure.** Additive fields beyond the contract: `uom` on every `rows`, `totals`, `byPlantDay`, `byPlantMonth` (forecast) and every `series`, `byPlantDay`, `byPlantMonth` (backtest) entry, plus `forecast.json.plantTotals` (`{plantId, uom, days, predicted}`). Because EA, SET and L differ, `byPlantDay`, `byPlantMonth` and `plantTotals` are grouped per plant AND unit; there is one entry per unit per day or month. Never add them across units.
+- **manifest.forecast** holds the experiment id and creation time, best model, RMSE, backtest MAE/WAPE and totals WAPE, forecast asset id and dates. `verdict` is "not read back" because the experiment response was truncated by the tool before the generalization block.
