@@ -75,7 +75,7 @@ export default function Overview() {
                     {alerts.map((m) => (
                       <li key={m.materialId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                         <div className="min-w-0">
-                          <NavLink to={`/inventory/${m.materialId}`} className="font-medium text-accent hover:underline">
+                          <NavLink to={`/inventory/${m.materialId}`} className="link">
                             {m.materialId}
                           </NavLink>
                           <p className="truncate text-xs text-muted">{m.description}</p>
@@ -100,7 +100,7 @@ export default function Overview() {
         {reorder.status === 'ready' && (() => {
           const rows = highPriorityReorders(filterReorder(reorder.data.rows, f));
           return (
-            <Card title="High-priority reorders" subtitle="Recommended purchase requisitions, earliest PR date first" actions={<NavLink to="/replenishment" className="text-sm font-medium text-accent hover:underline">All recommendations</NavLink>}>
+            <Card title="High-priority reorders" subtitle="Recommended purchase requisitions, earliest PR date first" actions={<NavLink to="/replenishment" className="link">All recommendations</NavLink>}>
               {rows.length === 0 ? (
                 <p className="py-6 text-center text-sm text-muted">No high-priority reorders for these filters.</p>
               ) : (
@@ -108,7 +108,7 @@ export default function Overview() {
                   {rows.map((r) => (
                     <li key={r.recommendationId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                       <div className="min-w-0">
-                        <NavLink to={`/inventory/${r.materialId}`} className="font-medium text-accent hover:underline">
+                        <NavLink to={`/inventory/${r.materialId}`} className="link">
                           {r.materialId}
                         </NavLink>
                         <p className="text-xs text-muted">

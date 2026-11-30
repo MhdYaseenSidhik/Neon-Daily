@@ -42,8 +42,11 @@
   .field {
     @apply h-ctl-md rounded-sm border border-line-strong bg-surface px-3 text-sm text-ink transition-colors hover:bg-surface-2 disabled:opacity-50;
   }
+  .link {
+    @apply inline-flex min-h-[2.5rem] min-w-[2.5rem] items-center text-sm font-medium text-accent hover:underline;
+  }
   .chip {
-    @apply inline-flex h-ctl-sm items-center rounded-sm border border-line px-3 text-xs font-medium text-muted transition-colors hover:bg-surface-2;
+    @apply inline-flex h-ctl-sm min-w-[2.5rem] items-center justify-center rounded-sm border border-line px-3 text-xs font-medium text-muted transition-colors hover:bg-surface-2;
   }
   .chip[aria-pressed='true'] {
     @apply border-transparent bg-accent-soft text-accent;

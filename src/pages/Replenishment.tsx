@@ -14,7 +14,7 @@ function Reason({ text }: { text: string }) {
   return (
     <div className="max-w-[26rem]">
       <p className={`text-xs text-muted ${open ? '' : 'line-clamp-2'}`}>{text}</p>
-      <button type="button" className="min-h-[2rem] text-xs font-medium text-accent hover:underline" aria-expanded={open} onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}>
+      <button type="button" className="inline-flex min-h-[2.5rem] items-center text-xs font-medium text-accent hover:underline" aria-expanded={open} onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}>
         {open ? 'Show less' : 'Show more'}
       </button>
     </div>
@@ -30,7 +30,7 @@ export default function Replenishment() {
   const columns = useMemo<ColumnDef<ReorderRow, any>[]>(
     () => [
       { accessorKey: 'priority', header: 'Priority', sortingFn: (a, b) => ['HIGH', 'MEDIUM', 'LOW'].indexOf(a.original.priority) - ['HIGH', 'MEDIUM', 'LOW'].indexOf(b.original.priority), cell: ({ getValue }) => <Badge tone={priorityTone(getValue())}>{titleCase(getValue())}</Badge> },
-      { accessorKey: 'materialId', header: 'Material', cell: ({ getValue }) => <NavLink to={`/inventory/${getValue()}`} className="font-medium text-accent hover:underline">{getValue()}</NavLink> },
+      { accessorKey: 'materialId', header: 'Material', cell: ({ getValue }) => <NavLink to={`/inventory/${getValue()}`} className="link">{getValue()}</NavLink> },
       { accessorKey: 'materialGroup', header: 'Group', cell: ({ getValue }) => titleCase(getValue()) },
       { accessorKey: 'criticality', header: 'Criticality', cell: ({ getValue }) => titleCase(getValue()) },
       { accessorKey: 'recommendedPrDate', header: 'PR date', cell: ({ getValue }) => formatDate(getValue()) },

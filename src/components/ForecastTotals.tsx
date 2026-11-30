@@ -18,7 +18,7 @@ export function ForecastTotals({ f, days, filters }: { f: Forecast; days: number
   const from = f.forecastFrom ?? '';
   const columns = useMemo<ColumnDef<(typeof rows)[number], any>[]>(
     () => [
-      { accessorKey: 'materialId', header: 'Material', cell: ({ getValue }) => <NavLink to={`/inventory/${getValue()}`} className="font-medium text-accent hover:underline">{getValue()}</NavLink> },
+      { accessorKey: 'materialId', header: 'Material', cell: ({ getValue }) => <NavLink to={`/inventory/${getValue()}`} className="link">{getValue()}</NavLink> },
       { accessorKey: 'materialGroup', header: 'Group', cell: ({ getValue }) => titleCase(getValue()) },
       { accessorKey: 'materialType', header: 'Type' },
       { accessorKey: 'predicted', header: `Forecast, ${days} days`, meta: { numeric: true }, cell: ({ row }) => formatQty(row.original.predicted, row.original.uom) },

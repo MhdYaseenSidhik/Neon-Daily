@@ -23,9 +23,9 @@
   --space-12: 3rem;
 
   /* control heights */
-  --control-sm: 2rem;
-  --control-md: 2.25rem;
-  --control-lg: 2.5rem;
+  --control-sm: 2.5rem;  /* 40: every control meets the 40px touch target */
+  --control-md: 2.5rem;
+  --control-lg: 2.75rem;
 
   /* layout */
   --content-max: 80rem;
@@ -51,16 +51,16 @@
   --border: rgb(15 23 42 / 0.12);
   --border-strong: rgb(15 23 42 / 0.22);
   --text: #111827;
-  --text-muted: #475467;
-  --text-faint: #667085;
-  --accent: #3949c9;
+  --text-muted: #3f4a5e;
+  --text-faint: #55607a;
+  --accent: #3341b8;
   --accent-hover: #2f3db0;
   --accent-soft: #e8eafb;
   --accent-contrast: #ffffff;
   --focus-ring: #3949c9;
-  --success: #15803d;
+  --success: #166534;
   --success-soft: #e3f4ea;
-  --warning: #a16207;
+  --warning: #8a5206;
   --warning-soft: #fbf0d6;
   --danger: #b42318;
   --danger-soft: #fde8e6;
