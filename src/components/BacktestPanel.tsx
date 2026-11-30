@@ -50,10 +50,10 @@ export function BacktestPanel({ h, uom, materialId, filters }: { h: ForecastHold
         {month.length === 0 ? <EmptyState title="No monthly rows" /> : <Chart option={monthOption} height={260} label={`Backtest monthly totals in ${uom}`} />}
       </Card>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card title="Shutdown-day comparison (backtest)" subtitle="Average per material-day on held-out planned shutdown days">
+        <Card title="Shutdown-day comparison (backtest)" subtitle="Mixed-unit indicator: average over material-days of every unit (EA, SET, L), so it is not a quantity. Read the ratio.">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-sm bg-surface-2 p-3"><p className="text-xs text-muted">Actual average</p><p className="num mt-1 text-xl font-semibold">{formatNumber(sd.actualAvg, 2)}</p></div>
-            <div className="rounded-sm bg-surface-2 p-3"><p className="text-xs text-muted">Predicted average</p><p className="num mt-1 text-xl font-semibold">{formatNumber(sd.predictedAvg, 2)}</p></div>
+            <div className="rounded-sm bg-surface-2 p-3"><p className="text-xs text-muted">Actual average (mixed units)</p><p className="num mt-1 text-xl font-semibold">{formatNumber(sd.actualAvg, 2)}</p></div>
+            <div className="rounded-sm bg-surface-2 p-3"><p className="text-xs text-muted">Predicted average (mixed units)</p><p className="num mt-1 text-xl font-semibold">{formatNumber(sd.predictedAvg, 2)}</p></div>
           </div>
           <p className="mt-3 text-sm text-muted">On shutdown days the model predicts about {formatNumber(sd.predictedAvg / sd.actualAvg, 1)} times the actual consumption: it was not given the shutdown dates and does not capture the drop.</p>
         </Card>
