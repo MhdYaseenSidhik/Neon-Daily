@@ -46,6 +46,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const plant = dims.plants[0];
   return (
     <ThemeContext.Provider value={theme}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:inline-flex focus:min-h-[2.5rem] focus:items-center focus:px-4 focus:text-sm focus:font-medium focus:text-accent-contrast" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to main content</a>
       <div className="min-h-screen lg:flex">
         <aside className="hidden w-sidebar shrink-0 border-r border-line bg-surface p-4 lg:block">
           <div className="mb-6 px-3">
@@ -77,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Nav onNavigate={() => setOpen(false)} />
             </div>
           )}
-          <main className="mx-auto max-w-content px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+          <main id="main" tabIndex={-1} className="mx-auto max-w-content px-4 py-6 outline-none sm:px-6 lg:px-8">{children}</main>
           <footer className="mx-auto max-w-content px-4 pb-8 sm:px-6 lg:px-8">
             <p role="note" className="rounded-sm bg-warning-soft px-3 py-2 text-xs text-warning" data-testid="disclaimer">
               {manifest.disclaimer} <span className="text-muted">Data as of {formatDate(manifest.asOf)}; generated {manifest.generatedAt.slice(0, 10)}.</span>

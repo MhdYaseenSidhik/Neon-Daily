@@ -38,6 +38,7 @@ export default function Overview() {
       {note && <Notice tone="info">{note}</Notice>}
       {plantId === 'ALL_PLANTS' && <Notice tone="info">All plants shows the portfolio values published in kpis.json (ALL_PLANTS); they are not a sum of plants. Pick a plant for its own figures.</Notice>}
       <section aria-label="Key figures" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="sr-only">Key figures</h2>
         {TILES.map((code) => {
           const item = cat.get(code);
           if (!item) return null;

@@ -16,7 +16,7 @@ for (const theme of ['light', 'dark']) for (const w of [1440, 390]) {
     const m = await page.evaluate(() => {
       const px = (e, p) => parseFloat(getComputedStyle(e)[p]);
       const h1 = document.querySelector('main h1');
-      const h2 = [...document.querySelectorAll('main h2')];
+      const h2 = [...document.querySelectorAll('main h2:not(.sr-only)')];
       const body = document.querySelector('main p');
       const scale = new Set([0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64]);
       const gaps = new Set();

@@ -27,7 +27,7 @@ const measure = () => {
   const small = [], low = [];
   const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   document.querySelectorAll('a[href], button, select, input, [role=tab], [role=button], [tabindex="0"]').forEach((e) => {
-    if (!vis(e) || e.closest('.echarts-for-react, canvas')) return;
+    if (!vis(e) || e.closest('.echarts-for-react, canvas') || e.classList.contains('sr-only')) return;
     const r = e.getBoundingClientRect();
     if (r.height < 39.5 || r.width < 39.5) small.push(`${e.tagName}:${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)}`);
   });
